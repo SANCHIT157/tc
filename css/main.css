@@ -1,0 +1,440 @@
+/* ────────────────────────────────────────────
+   Future Letters – main.css
+   Light & Dark Theme with smooth transition
+──────────────────────────────────────────── */
+
+
+/* == 1. CSS Variables ======================================================= */
+
+:root {
+    /* Light palette */
+    --bg-light: linear-gradient(135deg, #dbeafe, #e0e7ff);
+    /* pastel lavender-blue */
+    --card-light: #ffffff;
+    --text-light: #222222;
+    --accent-light: #667eea;
+    /* violet */
+    /* Dark palette */
+    --bg-dark: linear-gradient(135deg, #1e1e2e, #2d2d3f);
+    /* deep gray-purple */
+    --card-dark: #1f1f2e;
+    --text-dark: #f1f1f1;
+    --accent-dark: #a78bfa;
+    /* soft purple */
+    /* Others */
+    --radius: 1.25rem;
+    --shadow-light: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --shadow-dark: 0 0 0 1px #333;
+}
+
+
+/* == 2. Global ============================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+    background: var(--bg-light);
+    color: var(--text-light);
+    min-height: 100vh;
+    transition: background .4s ease, color .4s ease;
+}
+
+
+/* == 3. Dark-mode overrides =============================================== */
+
+body.dark {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+
+/* Elements that need card background swap */
+
+.site-header,
+.form-container,
+.feature-card {
+    background: var(--card-light);
+    color: var(--text-light);
+    box-shadow: var(--shadow-light);
+    border-radius: var(--radius);
+}
+
+body.dark .site-header,
+body.dark .form-container,
+body.dark .feature-card {
+    background: var(--card-dark);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-dark);
+}
+
+
+/* == 4. Header ============================================================= */
+
+.site-header {
+    max-width: 1100px;
+    margin: 1rem auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+}
+
+.titles h1 {
+    font-size: 1.4rem;
+    font-weight: 700
+}
+
+.caption {
+    font-size: .8rem;
+    color: var(--text-light)
+}
+
+body.dark .caption {
+    color: var(--text-dark)
+}
+
+.auth-links {
+    display: flex;
+    gap: .75rem
+}
+
+body {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: pageFade 0.6s ease forwards;
+}
+
+@keyframes pageFade {
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+
+/* == 5. Buttons ============================================================ */
+
+.btn {
+    display: inline-block;
+    padding: .6rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+
+.btn.hollow {
+    border: 2px solid var(--accent-light);
+    color: var(--accent-light);
+    background: transparent;
+}
+
+.btn.hollow:hover {
+    background: var(--accent-light);
+    color: #fff;
+}
+
+.big {
+    font-size: 1.1rem;
+    padding: 0.8rem 2rem;
+}
+
+body.dark .btn.hollow {
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+}
+
+body.dark .btn.hollow:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+
+/* --- Feature video hover effect --- */
+
+.media-wrapper {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+
+.feature-video,
+.media-wrapper .fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .4s ease;
+}
+
+.feature-video {
+    opacity: 0
+}
+
+.media-wrapper:hover .feature-video {
+    opacity: 1
+}
+
+.media-wrapper:hover .fallback {
+    opacity: 0
+}
+
+
+/* --- Floating letter in hero --- */
+
+@keyframes floatLetter {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.hero-art img {
+    animation: floatLetter 4s ease-in-out infinite;
+}
+
+
+/* == 5. Buttons ============================================================ */
+
+
+/* Generic CTA button base */
+
+a.cta,
+a.cta-btn {
+    text-decoration: none;
+}
+
+.cta-btn,
+.cta {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    transition: background .3s ease, color .3s ease, transform .2s ease;
+}
+
+
+/* Filled (primary) variant */
+
+.cta-btn {
+    background: var(--accent-light);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.cta-btn:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+
+/* Outlined (secondary) variant */
+
+.cta {
+    background: transparent;
+    color: var(--accent-light);
+    border: 2px solid var(--accent-light);
+}
+
+.cta:hover {
+    background: var(--accent-light);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* Dark‑mode overrides */
+
+body.dark .cta {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+body.dark .cta:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+body.dark .cta-btn {
+    background: var(--accent-dark);
+}
+
+body.dark .cta-btn:hover {
+    background: #8b5cf6;
+}
+
+
+/* Light/Dark toggle button */
+
+.mode-toggle {
+    font-size: 1.35rem;
+    padding: .4rem .8rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--accent-light);
+    transition: color .3s ease;
+}
+
+body.dark .mode-toggle {
+    color: var(--accent-dark)
+}
+
+
+/* == 6. Hero Section ======================================================= */
+
+.hero {
+    max-width: 1100px;
+    margin: 4rem auto 2rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+}
+
+.hero-text h2 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    color: inherit;
+}
+
+.hero-text p {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    opacity: .9;
+}
+
+.hero-art img {
+    width: 100%;
+    max-width: 480px
+}
+
+
+/* == 7. Features Grid ====================================================== */
+
+.features {
+    max-width: 1100px;
+    margin: 3rem auto 4rem;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    padding: 2rem;
+    text-align: center;
+}
+
+.feature-card h3 {
+    margin: 1rem 0 .5rem;
+    font-size: 1.25rem;
+    color: var(--accent-light);
+}
+
+body.dark .feature-card h3 {
+    color: var(--accent-dark)
+}
+
+.feature-card p {
+    color: var(--text-light)
+}
+
+body.dark .feature-card p {
+    color: var(--text-dark)
+}
+
+.feat-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: .75rem;
+}
+
+
+/* == 8. Footer ============================================================= */
+
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: .875rem;
+    color: #eee;
+}
+
+
+/* == 9. Reveal Animation (scroll fade-in) ================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .6s ease
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: none
+}
+
+.delay-1 {
+    transition-delay: .1s
+}
+
+.delay-2 {
+    transition-delay: .2s
+}
+
+.delay-3 {
+    transition-delay: .3s
+}
+
+
+/* ==10. Responsive Tweaks ================================================== */
+
+@media(max-width:768px) {
+    .hero {
+        grid-template-columns: 1fr
+    }
+    .hero-art {
+        order: -1;
+        text-align: center
+    }
+}
